@@ -6,7 +6,7 @@ export default function About() {
       <p>My path started with curiosity about how the web works. It has grown into a practice of shaping thoughtful interfaces and reliable full-stack applications, one useful detail at a time.</p>
       <p>I’m always learning, exploring new tools, and collaborating with people who care about making technology more helpful.</p>
     </div><div className="about-facts">
-      <div className="fact-row"><span className="fact-num">01</span><div><h3>Education</h3><p>Junior-year Computer Science student · Software development &amp; web technologies</p></div></div>
+      <div className="fact-row"><span className="fact-num">01</span><div><h3>Education</h3><p>Final-year Computer Science student · Software development &amp; web technologies</p></div></div>
       <div className="fact-row"><span className="fact-num">02</span><div><h3>Experience</h3><p>Independent projects across full-stack web applications and product interfaces</p></div></div>
       <div className="fact-row"><span className="fact-num">03</span><div><h3>Currently exploring</h3><p>React, TypeScript, Node.js, databases, and better ways to bring ideas to life</p></div></div>
     </div></div>
