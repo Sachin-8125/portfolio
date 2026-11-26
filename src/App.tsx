@@ -1,5 +1,5 @@
-import { motion } from 'framer-motion';
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
+import { ArrowUpRight, Menu, X } from 'lucide-react';
 import Hero from './components/Hero';
 import About from './components/About';
 import Skills from './components/Skills';
@@ -7,58 +7,28 @@ import Projects from './components/Projects';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
 
-const containerVariants = {
-  hidden: { opacity: 0 },
-  visible: {
-    opacity: 1,
-    transition: {
-      staggerChildren: 0.2
-    }
-  }
-};
-
-const itemVariants = {
-  hidden: { opacity: 0, y: 50 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.6 } }
-};
+const links = [ ['About', '#about'], ['Skills', '#skills'], ['Projects', '#projects'] ];
 
 export default function App() {
-  const [theme, setTheme] = useState('dark');
-
-  useEffect(() => {
-    document.documentElement.classList.toggle('light', theme === 'light');
-  }, [theme]);
-
-  const toggleTheme = () => {
-    setTheme(theme === 'dark' ? 'light' : 'dark');
-  };
-
+  const [menuOpen, setMenuOpen] = useState(false);
   return (
-    <div className={`min-h-screen ${theme === 'dark' ? 'bg-linear-to-br from-slate-950 via-slate-900 to-slate-950' : 'bg-linear-to-br from-gray-100 via-gray-200 to-gray-100'}`}>
-      <motion.div
-        variants={containerVariants}
-        initial="hidden"
-        animate="visible"
-      >
-        <motion.div variants={itemVariants}>
-          <Hero theme={theme} toggleTheme={toggleTheme} />
-        </motion.div>
-        <motion.div variants={itemVariants}>
-          <About theme={theme} />
-        </motion.div>
-        <motion.div variants={itemVariants}>
-          <Skills theme={theme} />
-        </motion.div>
-        <motion.div variants={itemVariants}>
-          <Projects theme={theme} />
-        </motion.div>
-        <motion.div variants={itemVariants}>
-          <Contact theme={theme} />
-        </motion.div>
-        <motion.div variants={itemVariants}>
-          <Footer theme={theme} />
-        </motion.div>
-      </motion.div>
+    <div className="site-shell">
+      <header className="site-header">
+        <a className="brand" href="#home" aria-label="Sachin Kumar, home"><span className="brand-mark">SK</span><span>Sachin Kumar<span className="brand-sub"> / Developer</span></span></a>
+        <button className="menu-toggle" aria-label={menuOpen ? 'Close menu' : 'Open menu'} aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? <X /> : <Menu />}</button>
+        <nav className={menuOpen ? 'main-nav is-open' : 'main-nav'} aria-label="Main navigation">
+          {links.map(([label, href]) => <a key={href} href={href} onClick={() => setMenuOpen(false)}>{label}</a>)}
+          <a className="nav-contact" href="#contact" onClick={() => setMenuOpen(false)}>Let’s talk <ArrowUpRight size={15} /></a>
+        </nav>
+      </header>
+      <main>
+        <Hero />
+        <About />
+        <Skills />
+        <Projects />
+        <Contact />
+      </main>
+      <Footer />
     </div>
   );
 }
